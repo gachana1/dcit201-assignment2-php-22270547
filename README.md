@@ -73,3 +73,28 @@ Fatal error: Cannot override final method Product::getSku() in q2-inheritance\Fo
 ```
 
 getSku() is declared final in Product, so no subclass is allowed to override it.
+
+## Question 3: Polymorphism
+
+How to run:
+
+```
+php q3-polymorphism/index.php
+```
+
+Output:
+
+```
+Amount: GHS 200.00 | Method: MTN Mobile Money | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 1234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB) | Fee: GHS 3.50 | Total: GHS 203.50
+Total fees: GHS 10.50
+Caught: Phone number must be 10 digits starting with 0
+```
+
+Answer:
+
+checkout() accepts any object that implements PaymentMethod and calls getName() and getFee() on it. PHP runs the version belonging to the actual object, so the results differ although the code of checkout() never changes.
+
+To support a gift voucher, I would add a new class, such as GiftVoucher, that implements PaymentMethod, and create an object of it where it is used. I would not need to change checkout(), the interface or the other payment classes.
